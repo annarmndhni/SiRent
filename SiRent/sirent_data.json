@@ -1,0 +1,170 @@
+{
+    "pengguna": [
+        {
+            "id_pengguna": "A001",
+            "nama": "Admin SiRent",
+            "username": "admin",
+            "password_hash": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+            "nomor_telepon": "",
+            "role": "Admin"
+        },
+        {
+            "id_pengguna": "K001",
+            "nama": "Kasir SiRent",
+            "username": "kasir",
+            "password_hash": "f02b7c1e519e4fa436147f7e1399974f9510aa9c8e0cb8be29151eb540f9d214",
+            "nomor_telepon": "",
+            "role": "Kasir"
+        },
+        {
+            "id_pengguna": "O001",
+            "nama": "Owner SiRent",
+            "username": "owner",
+            "password_hash": "43a0d17178a9d26c9e0fe9a74b0b45e38d32f27aed887a008a54bf6e033bf7b9",
+            "nomor_telepon": "",
+            "role": "Owner"
+        },
+        {
+            "id_pengguna": "P001",
+            "nama": "Pelanggan Demo",
+            "username": "pelanggan",
+            "password_hash": "c72b07da279dcd31547fbce04ba65815266ae8689b0fe069ad9080502c57b264",
+            "nomor_telepon": "081234567890",
+            "role": "Pelanggan"
+        }
+    ],
+    "kendaraan": [
+        {
+            "id_kendaraan": "M001",
+            "merk": "Toyota",
+            "model": "Avanza",
+            "tahun": 2022,
+            "nomor_polisi": "R 1001 AA",
+            "tarif": 350000,
+            "status": "Tersedia",
+            "jenis": "Mobil",
+            "jumlah_kursi": 7
+        },
+        {
+            "id_kendaraan": "M002",
+            "merk": "Honda",
+            "model": "Brio",
+            "tahun": 2021,
+            "nomor_polisi": "R 1002 BB",
+            "tarif": 300000,
+            "status": "Tersedia",
+            "jenis": "Mobil",
+            "jumlah_kursi": 5
+        },
+        {
+            "id_kendaraan": "MT001",
+            "merk": "Honda",
+            "model": "Vario 125",
+            "tahun": 2023,
+            "nomor_polisi": "R 2001 CC",
+            "tarif": 100000,
+            "status": "Tersedia",
+            "jenis": "Motor",
+            "kapasitas_mesin": 125
+        },
+        {
+            "id_kendaraan": "MT002",
+            "merk": "Yamaha",
+            "model": "NMAX",
+            "tahun": 2022,
+            "nomor_polisi": "R 2002 DD",
+            "tarif": 150000,
+            "status": "Tersedia",
+            "jenis": "Motor",
+            "kapasitas_mesin": 155
+        }
+    ],
+    "pemesanan": [
+        {
+            "id_pemesanan": "PS001",
+            "id_pelanggan": "P001",
+            "detail": [
+                {
+                    "id_detail": "D001",
+                    "id_kendaraan": "M001",
+                    "tanggal_mulai": "2026-11-24",
+                    "tanggal_kembali": "2026-11-25",
+                    "biaya": 700000
+                }
+            ],
+            "total_biaya": 700000,
+            "status": "Selesai",
+            "tanggal_dibuat": "2026-11-17T21:06:12"
+        },
+        {
+            "id_pemesanan": "PS002",
+            "id_pelanggan": "P001",
+            "detail": [
+                {
+                    "id_detail": "D002",
+                    "id_kendaraan": "M001",
+                    "tanggal_mulai": "2026-11-30",
+                    "tanggal_kembali": "2026-11-30",
+                    "biaya": 350000
+                }
+            ],
+            "total_biaya": 350000,
+            "status": "Ditolak",
+            "tanggal_dibuat": "2026-11-29T18:08:41"
+        },
+        {
+            "id_pemesanan": "PS003",
+            "id_pelanggan": "P001",
+            "detail": [
+                {
+                    "id_detail": "D003",
+                    "id_kendaraan": "MT002",
+                    "tanggal_mulai": "2026-11-29",
+                    "tanggal_kembali": "2026-11-30",
+                    "biaya": 300000
+                }
+            ],
+            "total_biaya": 300000,
+            "status": "Selesai",
+            "tanggal_dibuat": "2026-11-29T18:13:01"
+        }
+    ],
+    "pembayaran": [
+        {
+            "id_pembayaran": "BY001",
+            "id_pemesanan": "PS001",
+            "jumlah": 700000,
+            "bukti": "ANNA",
+            "status": "Terverifikasi",
+            "tanggal_bayar": "2026-11-29T18:15:13"
+        },
+        {
+            "id_pembayaran": "BY002",
+            "id_pemesanan": "PS003",
+            "jumlah": 300000,
+            "bukti": "MANIS",
+            "status": "Terverifikasi",
+            "tanggal_bayar": "2026-11-29T18:15:24"
+        }
+    ],
+    "pengembalian": [
+        {
+            "id_pengembalian": "KB001",
+            "id_pemesanan": "PS001",
+            "tanggal_kembali_aktual": "2026-11-29",
+            "kondisi": "Baik",
+            "denda_terlambat": 200000,
+            "denda_kerusakan": 0,
+            "total_denda": 200000
+        },
+        {
+            "id_pengembalian": "KB002",
+            "id_pemesanan": "PS003",
+            "tanggal_kembali_aktual": "2026-11-30",
+            "kondisi": "Baik",
+            "denda_terlambat": 0,
+            "denda_kerusakan": 0,
+            "total_denda": 0
+        }
+    ]
+}
