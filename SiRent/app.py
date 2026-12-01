@@ -408,15 +408,28 @@ def menu_admin(app, user):
 # --------------------------------------------------------------------- KASIR
 
 def tampilkan_bukti(bukti):
-    jalur = Path(__file__).with_name(bukti)
+    """Menampilkan gambar bukti atau menyediakan unduhan untuk file lainnya."""
+    if not bukti:
+        st.warning("Belum ada file bukti pembayaran.")
+        return
+
+    # Data lama menyimpan path seperti "bukti_pembayaran/BY003_bukti.jpg".
+    # Ambil nama file saja agar tidak diberikan ke Path.with_name().
+    nama_file = Path(str(bukti).replace("\\\\", "/")).name
+    jalur = BUKTI_DIR / nama_file
+
     if jalur.is_file():
         if jalur.suffix.lower() in TIPE_GAMBAR:
             st.image(str(jalur), caption=jalur.name, width=320)
         else:
-            st.download_button("Unduh bukti", jalur.read_bytes(),
-                               file_name=jalur.name)
+            st.download_button(
+                "Unduh bukti",
+                data=jalur.read_bytes(),
+                file_name=jalur.name,
+                key=f"unduh_bukti_{nama_file}",
+            )
     else:
-        st.write(f"Bukti: {bukti}")
+        st.warning(f"File bukti pembayaran tidak ditemukan: {nama_file}")
 
 
 def menu_kasir(app, user):
